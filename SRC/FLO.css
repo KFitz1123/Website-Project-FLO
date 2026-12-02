@@ -9,16 +9,23 @@
     padding: 0;
 }
     */
-
-
+/*
+    declare globals
+*/
+:root{
+    --primaryColor:#224680;
+    --secondaryColor:#4267a2;
+    --textColorMenu:#ffffff;
+    --textColorElse:#000000;
+}
 body {
 
-    background-color: #000000;
+    background-color: #ffffff;
     width:100%;
     margin: 0;
     font-family: Arial, sans-serif;
-    background-image: linear-gradient(to bottom right, rgb(37, 37, 37), rgb(255, 255, 255));
-    color: #000000;
+    background-image: linear-gradient(to bottom right, var(--primaryColor),var(--secondaryColor));
+    color: --textColorMenu;
     line-height: 1.6;
 
 }
@@ -45,7 +52,7 @@ div.head-box{
     list-style: none;
     display:flex;
     flex-direction: row;
-    background-image: linear-gradient(to right, rgb(0, 0, 0), rgb(255, 255, 255));
+    background-image: linear-gradient(var(--secondaryColor),var(--primaryColor),var(--secondaryColor));
     box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
     flex-wrap:wrap;
 
@@ -70,7 +77,7 @@ div.nav-objs {
 .nav-objs a {
     padding: 20px;
     text-decoration: underline;
-    color: black;
+    color: var(--textColorMenu);
     font-size: x-large;
 
     /*background-color: blue;*/
@@ -80,7 +87,7 @@ div.nav-objs {
 .nav-objs a.active {
      font-weight: bold;
      text-decoration: underline;
-     color: black;
+     color: var(--textColorMenu);
 }
 
 /*logo*/
@@ -92,6 +99,7 @@ div.nav-objs {
     font-weight: bold;
     text-decoration: none;
     color: white;
+
     /*background-color: red;*/
 }
 
@@ -100,7 +108,7 @@ div.middleBox{
     display:flex;
     flex-direction: column;
     align-items:center;
-    height:1000px;
+    height:1000px;                                  /*FIX FOR FAQ*/
     background-color: rgb(255, 255, 255);
     max-width:1000px;
     box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
