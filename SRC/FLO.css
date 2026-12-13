@@ -3,21 +3,18 @@
  * It defines the visual appearance related elements.
  */
 
- /*body, h1, h2, ul, li, p, input, textarea, a {
-    margin: 2px;
-    margin-left: 50px;
-    padding: 0;
-}
-    */
+
 /*
     declare globals
 */
 :root{
     --primaryColor:#224680;
-    --secondaryColor:#4267a2;
-    --textColorMenu:#ffffff;
+    --secondaryColor:#345a98;
+    --textColorMenu:#c6c6c6;
     --textColorElse:#000000;
 }
+
+
 body {
 
     background-color: #ffffff;
@@ -28,16 +25,18 @@ body {
     color: --textColorMenu;
     line-height: 1.6;
 
+    min-height:100%; 
 }
 
 body p{
+       
     margin-left: 10%;
     margin-right: 10%;
 }
 
 /*makes header sticky*/
 header{
-    overflow:visible;
+    overflow:invisible;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -47,9 +46,7 @@ div.head-box{
     /*style*/
     width:100%;
     min-height: 80px;
-    height: 10%;
-    max-height: 120px;
-    list-style: none;
+    max-height: 360px;
     display:flex;
     flex-direction: row;
     background-image: linear-gradient(var(--secondaryColor),var(--primaryColor),var(--secondaryColor));
@@ -60,18 +57,22 @@ div.head-box{
 
 /*links*/
 div.nav-objs {
-    height: 80px;
-    flex-grow: 2;
+    min-width: 350;
     display: flex;
-    flex-direction: row-reverse;
+    flex-grow:1;
     align-items: center;
     text-decoration: none;
     margin-right: 3%;
     margin-left: 0;
-    
-   /* background-color: green;*/
+    flex-wrap:wrap;
 }
 
+.spacer {
+    min-width: none;
+    width: 100;
+    flex-grow: 2;
+    color:#ffffff;
+}
 
 /*text for links to other pages*/
 .nav-objs a {
@@ -79,8 +80,6 @@ div.nav-objs {
     text-decoration: underline;
     color: var(--textColorMenu);
     font-size: x-large;
-
-    /*background-color: blue;*/
 }
 
 /*text for link to the current page*/
@@ -108,15 +107,17 @@ div.middleBox{
     display:flex;
     flex-direction: column;
     align-items:center;
-    height:1000px;                                  /*FIX FOR FAQ*/
+    min-height:100%;                             /*FIX FOR FAQ*/
     background-color: rgb(255, 255, 255);
     max-width:1000px;
     box-shadow: 0 0 18px rgba(0, 0, 0, 0.15);
     margin:auto;
+    min-height: calc(100vh - 70px); 
 }
 
 /*questions in FAQs*/
 p.q{
+    font-size:x-large;
     font-weight: bold;
 }
 
@@ -131,3 +132,26 @@ p.fullText{
     
 }
 
+/*
+For expandable menus like in FAQ - for the initial text
+*/
+summary{
+    font-size:x-large;
+    font-weight: bold;
+}
+
+/*
+For the triangle off of the summary in FAQs - DOES NOT WORK FOR SAFARI
+*/
+summary::marker{
+    color:#224680;
+    font-size:x-large;
+    
+}
+/*
+For expandable menus like in FAQ - for the expanded text
+*/
+
+details{
+    text-indent:20px;
+}
